@@ -1,0 +1,295 @@
+% Unofficial Yale Poster template.
+% A fork of the UMich template https://www.overleaf.com/latex/templates/university-of-michigan-umich-poster-template/xpnqzzxwbjzc
+% which is fork of the MSU template https://www.overleaf.com/latex/templates/an-unofficial-poster-template-for-michigan-state-university/wnymbgpxnnwd
+% which is a fork of https://www.overleaf.com/latex/templates/an-unofficial-poster-template-for-new-york-university/krgqtqmzdqhg
+% which is a fork of https://github.com/anishathalye/gemini
+% also refer to https://github.com/k4rtik/uchicago-poster
+
+
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[size=custom, width=122,height=91, scale=1.2]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{msu}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{anyfontsize}
+
+% ====================
+% Global Font Size Settings
+% ====================
+
+% Set the base font size for normal text to at least 26pt
+\setbeamerfont{normal text}{size=\fontsize{28}{32}\selectfont}
+\setbeamerfont{structure}{size=\fontsize{28}{32}\selectfont}
+
+% Set reasonable sizes for different elements (keeping title/subtitle unchanged)
+\setbeamerfont{title}{size=\fontsize{30}{48}\selectfont}
+\setbeamerfont{subtitle}{size=\fontsize{28}{34}\selectfont}
+\setbeamerfont{author}{size=\fontsize{28}{34}\selectfont}
+\setbeamerfont{institute}{size=\fontsize{24}{28}\selectfont}
+\setbeamerfont{block title}{size=\fontsize{28}{34}\selectfont}
+\setbeamerfont{block body}{size=\fontsize{26}{30}\selectfont}
+\setbeamerfont{caption}{size=\fontsize{22}{26}\selectfont}
+\setbeamerfont{footnote}{size=\fontsize{20}{24}\selectfont}
+
+% Apply the normal text font to the document
+\usebeamerfont{normal text}
+
+% ====================
+% Custom Block Colors
+% ====================
+
+% Define a pure blue color with minimal red/green
+\definecolor{pureblue}{RGB}{0,100,255}
+
+% Define a pale blue block
+\newenvironment{paleblueblock}[1]{%
+  \setbeamercolor{block title}{bg=pureblue!20,fg=black}
+  \setbeamercolor{block body}{bg=pureblue!5,fg=black}
+  \begin{block}{#1}
+}{%
+  \end{block}
+}
+
+% ====================
+% Lengths
+% ====================
+
+% If you have N columns, choose \sepwidth and \colwidth such that
+% (N+1)*\sepwidth + N*\colwidth = \paperwidth
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.3\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% ====================
+% Title
+% ====================
+
+\title{Transfer Learning Improves Mutational Signature Detection in Pediatric Cancer Genomes}
+
+\author{Shiley Kane, Dr. Adam Shlien, Mehdi Layeghifard}
+
+\institute[shortinst]{The Hospital for Sick Children | University of Toronto}
+
+% ====================
+% Footer (optional)
+% ====================
+
+\footercontent{
+  \href{mailto:shiley.kane@mail.utoronto.ca}{shiley.kane@mail.utoronto.ca} \hfill
+ \hfill
+  The Hospital for Sick Children}
+% (can be left out to remove footer)
+
+% ====================
+% Logo (optional)
+% ====================
+
+% use this to include logos on the left and/or right side of the header:
+% Left: institution
+\logoleft{\includegraphics[height=8cm]{sickkids_lo.png}\hspace{8cm}}
+
+% Right: funding agencies and other affilations 
+\logoright{\includegraphics[height=7cm]{rtc_logo.png}}
+% ====================
+% Body
+% ====================
+
+\begin{document}
+
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Background}
+
+    \begin{itemize}
+      \item Mutational signatures are patterns of somatic mutations reflecting mutagenic processes in cancer genomes.
+      \item Pediatric cancer genomes are often sparse, which challenges traditional signature analysis approaches.
+      \item Transfer learning offers a new strategy for classifying signature images with limited mutation data.
+    \end{itemize}
+
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.8\textwidth]{mutsig.png}
+      \caption{Mutational signature visualization}
+    \end{figure}
+
+  \end{block}
+
+  \begin{block}{Objectives}
+
+    \begin{itemize}
+      \item Evaluate the effectiveness of transfer learning on sparse pediatric mutational data
+      \item Compare visual classification to conventional numerical methods
+      \item Improve detection of therapy-related signatures
+    \end{itemize}
+
+  \end{block}
+
+  \begin{block}{Data Input \& Processing}
+
+    \textbf{Data Input:}
+    \begin{itemize}
+      \item Load COSMIC dataset with 96 SBS mutation types
+      \item Signatures reflect aging, chemo, DNA repair defects
+      \item Inputs are decimal proportions per substitution
+    \end{itemize}
+
+    \textbf{Generate Plots:}
+    \begin{itemize}
+      \item Profiles converted to plots for SBS1, SBS2, SBS11, SBS17b, SBS18, SBS31, SBS35, SBS87
+      \item Independent test images generated with variation
+    \end{itemize}
+
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.7\textwidth]{graph.png}
+      \caption{Example signature plot}
+    \end{figure}
+
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Input Preprocessing}
+
+    \begin{itemize}
+      \item Load COSMIC data
+      \item Filter by the specific nucleotide order and select target signatures
+      \item Initialize output directory and loop through each selected signature
+      \item Generate signature plot
+      \item Add Gaussian noise to data (0.05-0.2)
+    \end{itemize}
+
+  \end{block}
+
+  \begin{block}{Model Architecture}
+
+    \begin{itemize}
+      \item Pretrained ResNet50 model used as base
+      \item Freeze early layers, unfreeze last block
+      \item Add custom head for classification
+    \end{itemize}
+
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.9\textwidth]{model.png}
+      \caption{Model architecture overview}
+    \end{figure}
+
+  \end{block}
+
+  \begin{paleblueblock}{Results - Precision-Recall}
+
+    \begin{itemize}
+      \item Evaluate model confidence
+      \item Noise likely affects low-signal classes due to inter-class overlap in features
+    \end{itemize}
+
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.6\textwidth]{pr.png}
+      \caption{Precision-Recall curves}
+    \end{figure}
+
+  \end{paleblueblock}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Confusion Matrix Analysis}
+
+    \begin{itemize}
+      \item Detects signature misclassifications
+      \item High overlap between visually similar profiles
+    \end{itemize}
+
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.8\textwidth]{conf.png}
+      \caption{Confusion matrix results}
+    \end{figure}
+
+  \end{block}
+
+  \begin{exampleblock}{Quantitative Metrics}
+
+    \begin{itemize}
+      \item \textbf{Cosine Similarity:} 0.97 (avg)
+      \item \textbf{MAE:} 0.03
+      \item \textbf{Jaccard Index:} 0.88
+    \end{itemize}
+
+  \end{exampleblock}
+
+  \begin{block}{Conclusion}
+
+    \begin{itemize}
+      \item Transfer learning improves classification on sparse pediatric data
+      \item Image-based TL complements conventional signature analysis
+    \end{itemize}
+
+  \end{block}
+
+  \begin{block}{Next Steps}
+
+    \begin{itemize}
+      \item Expand to more signature classes
+      \item Apply to real-world pediatric samples
+      \item Benchmark against other classifiers
+    \end{itemize}
+
+  \end{block}
+
+  \begin{block}{Acknowledgements}
+
+    \begin{itemize}
+      \item Thanks to the Shlien Lab
+      \item Supported by Sickkids Summer Research Program and the Hospital for Sick Children
+    \end{itemize}
+
+  \end{block}
+
+  \begin{block}{References}
+
+    \footnotesize{
+    \begin{enumerate}
+      \item Koh G, Degasperi A, Zou X, Momen S, Nik-Zainal S. Mutational signatures: emerging concepts, caveats and clinical applications. Nature Reviews Cancer. 2021 Oct 1;21(10):619–37.
+      \item IBM. Transfer Learning. Ibm.com. 2024.
+      \item Holdsworth J, Scapicchio M. What is deep learning? IBM. 2024.
+    \end{enumerate}
+    }
+
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+
+\end{document}
